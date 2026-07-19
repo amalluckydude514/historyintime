@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Along the Timeline — History, One Road at a Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #E8E2D0;
+    --ink: #26221C;
+    --ink-soft: #4A4436;
+    --pompeian: #8B2F1F;
+    --verdigris: #5B8770;
+    --gold: #A8823F;
+    --line: #C9BE9E;
+    --card-bg: #F1ECDD;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  body {
+    background: var(--stone);
+    color: var(--ink);
+    font-family: 'Crimson Pro', serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 6vw, 64px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .brand span { color: var(--pompeian); }
+  nav .links {
+    display: flex;
+    gap: 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  nav .links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 3px;
+  }
+  nav .links a:hover, nav .links a:focus-visible { border-color: var(--pompeian); color: var(--ink); }
+  @media (max-width: 560px) { nav .links { display: none; } }
+
+  /* HERO */
+  .hero {
+    padding: clamp(56px, 10vw, 110px) clamp(20px, 6vw, 64px) clamp(60px, 9vw, 96px);
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--verdigris);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    text-transform: uppercase;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--pompeian);
+  }
+  .hero p {
+    max-width: 520px;
+    margin: 24px auto 0;
+    font-size: 1.08rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  /* ERA GRID */
+  .grid-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(48px, 8vw, 80px) clamp(20px, 6vw, 24px);
+  }
+  .grid-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--pompeian);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(38,34,28,0.10);
+  }
+  .card .span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--verdigris);
+    letter-spacing: 0.05em;
+  }
+  .card h3 {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+  .card p {
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+  }
+  .card .go {
+    margin-top: auto;
+    padding-top: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .card.disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .card.disabled .go { color: var(--ink-soft); }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">Along the <span>Timeline</span></div>
+    <div class="links">
+      <a href="#eras">Eras</a>
+      <a href="#about">About</a>
+      <a href="#subscribe">Subscribe</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow">History, One Road at a Time</div>
+    <h1>Every era, mapped as a <em>timeline</em> you'll actually enjoy reading</h1>
+    <p>No dense textbook paragraphs. Just the moments that mattered, in order, with enough context to see why they mattered.</p>
+  </section>
+
+  <div class="grid-wrap" id="eras">
+    <div class="grid-label">Browse by era</div>
+    <div class="grid">
+
+      <a class="card" href="history-timeline-demo.html">
+        <span class="span">753 BC — 476 AD</span>
+        <h3>Rome: Rise &amp; Fall</h3>
+        <p>Twelve centuries condensed into the eleven moments that actually changed its course.</p>
+        <span class="go">Read the timeline →</span>
+      </a>
+
+      <a class="card disabled" href="#">
+        <span class="span">3100 BC — 30 BC</span>
+        <h3>Ancient Egypt</h3>
+        <p>From the first pharaoh to Cleopatra — three thousand years of dynasties.</p>
+        <span class="go">Coming soon</span>
+      </a>
+
+      <a class="card disabled" href="#">
+        <span class="span">1939 — 1945</span>
+        <h3>World War II</h3>
+        <p>The six years that redrew the map of the modern world.</p>
+        <span class="go">Coming soon</span>
+      </a>
+
+      <a class="card disabled" href="#">
+        <span class="span">1957 — 1969</span>
+        <h3>The Space Race</h3>
+        <p>From Sputnik's beep to bootprints on the Moon in twelve years flat.</p>
+        <span class="go">Coming soon</span>
+      </a>
+
+      <a class="card disabled" href="#">
+        <span class="span">1760 — 1840</span>
+        <h3>Industrial Revolution</h3>
+        <p>How steam, steel, and factories rewired daily life in under a century.</p>
+        <span class="go">Coming soon</span>
+      </a>
+
+      <a class="card disabled" href="#">
+        <span class="span">Ongoing</span>
+        <h3>This Day in History</h3>
+        <p>A rotating daily entry — what happened on today's date, throughout time.</p>
+        <span class="go">Coming soon</span>
+      </a>
+
+    </div>
+  </div>
+
+  <footer id="about">
+    SAMPLE HOMEPAGE · LINK EACH CARD TO ITS OWN TIMELINE PAGE · BUILT WITH THE SAME DESIGN SYSTEM
+  </footer>
+
+</body>
+</html>

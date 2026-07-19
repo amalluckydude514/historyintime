@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rome: A Road Through History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #E8E2D0;
+    --stone-dark: #DAD2B8;
+    --ink: #26221C;
+    --ink-soft: #4A4436;
+    --pompeian: #8B2F1F;
+    --verdigris: #5B8770;
+    --gold: #A8823F;
+    --line: #C9BE9E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--stone);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(139,47,31,0.04), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(91,135,112,0.05), transparent 45%);
+    color: var(--ink);
+    font-family: 'Crimson Pro', serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: clamp(48px, 9vw, 96px) clamp(20px, 6vw, 64px) clamp(56px, 8vw, 88px);
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .hero .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--pompeian);
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .hero h1 span {
+    display: block;
+    font-size: 0.4em;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    margin-top: 10px;
+    color: var(--verdigris);
+  }
+
+  .hero p.deck {
+    max-width: 540px;
+    margin: 26px auto 0;
+    font-size: 1.08rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .hero .span-dates {
+    margin-top: 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(40px, 8vw, 80px) clamp(16px, 5vw, 24px) 100px;
+    position: relative;
+  }
+
+  .road {
+    position: absolute;
+    top: 0;
+    bottom: 90px;
+    left: 50%;
+    width: 3px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--pompeian) 0px, var(--pompeian) 10px,
+      transparent 10px, transparent 20px
+    );
+    transform: translateX(-50%);
+  }
+
+  @media (max-width: 700px) {
+    .road { left: 28px; }
+  }
+
+  .event {
+    position: relative;
+    width: 46%;
+    padding: 4px 0 56px;
+  }
+
+  .event:nth-child(odd) {
+    margin-left: 0;
+    text-align: right;
+    padding-right: 42px;
+  }
+
+  .event:nth-child(even) {
+    margin-left: 54%;
+    text-align: left;
+    padding-left: 42px;
+  }
+
+  @media (max-width: 700px) {
+    .event, .event:nth-child(even) {
+      width: 100%;
+      margin-left: 0;
+      text-align: left;
+      padding-left: 68px;
+      padding-right: 0;
+    }
+  }
+
+  .milestone {
+    position: absolute;
+    top: 2px;
+    width: 15px;
+    height: 15px;
+    background: var(--stone);
+    border: 3px solid var(--pompeian);
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  .event:nth-child(odd) .milestone { right: -9px; }
+  .event:nth-child(even) .milestone { left: -9px; }
+
+  @media (max-width: 700px) {
+    .event .milestone { left: 21px; right: auto; }
+  }
+
+  .year {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--verdigris);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .event h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 1.28rem;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .event p {
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+  }
+
+  .event .tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  /* end marker */
+  .terminus {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--pompeian);
+    text-transform: uppercase;
+    background: var(--stone);
+    padding: 4px 12px;
+  }
+
+  @media (max-width: 700px) {
+    .terminus { left: 28px; transform: none; }
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="eyebrow">A History Timeline · Sample Page</div>
+    <h1>Rome<span>Rise &amp; Fall of an Empire</span></h1>
+    <p class="deck">Twelve centuries of empire, told in the moments that actually changed its course — no walls of text, just the road from founding to fall.</p>
+    <div class="span-dates">753 BC &nbsp;—&nbsp; 476 AD</div>
+  </section>
+
+  <div class="timeline-wrap">
+    <div class="road"></div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">753 BC</span>
+      <h2>Rome is founded</h2>
+      <p>According to legend, Romulus founds the city on the Palatine Hill. It starts as one hilltop settlement among many in Latium — nothing about it looks inevitable yet.</p>
+      <span class="tag">Founding</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">509 BC</span>
+      <h2>The Republic begins</h2>
+      <p>Rome expels its last king and replaces monarchy with elected consuls and a Senate. Power gets distributed on purpose — a design choice that shapes Rome for 450 years.</p>
+      <span class="tag">Government</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">264–146 BC</span>
+      <h2>The Punic Wars</h2>
+      <p>Three brutal wars against Carthage, including Hannibal's crossing of the Alps. Rome wins, Carthage is razed, and Rome becomes the dominant power in the Mediterranean.</p>
+      <span class="tag">Conquest</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">44 BC</span>
+      <h2>Caesar is assassinated</h2>
+      <p>Julius Caesar is stabbed 23 times by senators fearing he'll crown himself king. It backfires completely — his death triggers the civil war that ends the Republic for good.</p>
+      <span class="tag">Turning Point</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">27 BC</span>
+      <h2>Augustus becomes emperor</h2>
+      <p>Octavian takes the title "Augustus" and becomes Rome's first emperor, ending 500 years of republican government. The Pax Romana — two centuries of relative peace — begins.</p>
+      <span class="tag">Empire</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">80 AD</span>
+      <h2>The Colosseum opens</h2>
+      <p>Emperor Titus inaugurates the Flavian Amphitheatre with 100 days of games. It could hold 50,000 spectators — a monument to how Rome projected power through spectacle.</p>
+      <span class="tag">Culture</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">117 AD</span>
+      <h2>The empire hits its peak</h2>
+      <p>Under Trajan, Rome's borders stretch from Britain to Mesopotamia — about 5 million square kilometers. It will never be this large again.</p>
+      <span class="tag">Peak</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">313 AD</span>
+      <h2>Christianity is legalized</h2>
+      <p>Emperor Constantine issues the Edict of Milan, ending persecution of Christians. Within decades, the empire's spiritual center of gravity shifts entirely.</p>
+      <span class="tag">Religion</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">395 AD</span>
+      <h2>The empire splits in two</h2>
+      <p>On Theodosius I's death, the empire is divided between his two sons — East and West. The Western half, poorer and more exposed, starts to buckle almost immediately.</p>
+      <span class="tag">Decline</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">410 AD</span>
+      <h2>Rome is sacked</h2>
+      <p>The Visigoths under Alaric breach the walls — the first time in 800 years an enemy has taken the city. It's more symbolic blow than fatal one, but the shock ripples through the whole empire.</p>
+      <span class="tag">Collapse</span>
+    </div>
+
+    <div class="event">
+      <span class="milestone"></span>
+      <span class="year">476 AD</span>
+      <h2>The last emperor falls</h2>
+      <p>Germanic chieftain Odoacer deposes Romulus Augustulus, the Western Empire's final ruler. No new emperor is named. After 1,229 years, Rome's road ends here.</p>
+      <span class="tag">Fall</span>
+    </div>
+
+    <div class="terminus">— end of the road —</div>
+  </div>
+
+  <footer>
+    SAMPLE LAYOUT · SWAP IN ANY ERA, THEME, OR TIMELINE · RESPONSIVE DESKTOP → MOBILE
+  </footer>
+
+</body>
+</html>
